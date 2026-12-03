@@ -33,27 +33,29 @@
 
       <form onsubmit="handleLogin(event)" class="space-y-4 text-xs">
         <div>
-          <label class="block font-bold text-slate-700 mb-1">Pilih Akun / Role Admin *</label>
+          <label class="block font-bold text-slate-700 mb-1">ID Akun (Nama Gedung / Role) *</label>
           <select id="loginRoleSelect"
             class="w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 font-semibold text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
             <option value="PUSAT">Admin Pusat (Kelola &amp; Edit Semua)</option>
-            <option value="Pusat">Admin Gedung 1 — Gedung Pusat (Input Saja)</option>
-            <option value="Gedung 2">Admin Gedung 2 — Barat (Input Saja)</option>
-            <option value="Gedung 3">Admin Gedung 3 — Timur (Input Saja)</option>
-            <option value="Gedung 4">Admin Gedung 4 — Selatan (Input Saja)</option>
-            <option value="Gedung 5">Admin Gedung 5 — Utara (Input Saja)</option>
-            <option value="Gedung 6">Admin Gedung 6 — Cirebon (Input Saja)</option>
-            <option value="Gedung 7">Admin Gedung 7 — Indramayu (Input Saja)</option>
-            <option value="Gedung 8">Admin Gedung 8 — Kuningan (Input Saja)</option>
-            <option value="Gedung 9">Admin Gedung 9 — Majalengka (Input Saja)</option>
+            <option value="Gedung Utama">Gedung Utama</option>
+            <option value="Gedung OP A Yani">Gedung OP A Yani</option>
+            <option value="Gedung OP Evakuasi">Gedung OP Evakuasi</option>
+            <option value="Gedung PJPA Evakuasi">Gedung PJPA Evakuasi</option>
+            <option value="Gedung Cipanas">Gedung Cipanas</option>
+            <option value="Gedung Jati Gede">Gedung Jati Gede</option>
+            <option value="Gedung Rentang">Gedung Rentang</option>
+            <option value="Gedung Ciledug (PJSA)">Gedung Ciledug (PJSA)</option>
+            <option value="Gedung Satker Bendungan A Yani">Gedung Satker Bendungan A Yani</option>
           </select>
         </div>
 
         <div>
-          <label class="block font-bold text-slate-700 mb-1">Password *</label>
-          <input type="password" id="loginPassword" value="pu2026" required placeholder="Masukkan password..."
+          <label class="block font-bold text-slate-700 mb-1">Password (Kode Gedung) *</label>
+          <input type="password" id="loginPassword" value="" required placeholder="Masukkan Kode Gedung (misal: G01)..."
             class="w-full p-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-blue-500 focus:outline-none">
-          <p class="text-[10px] text-slate-400 mt-1">Default password: <code
+          <p class="text-[10px] text-slate-400 mt-1">Password gedung: Kode Gedung (<code
+              class="bg-slate-100 px-1 rounded text-slate-700">G01</code> s/d <code
+              class="bg-slate-100 px-1 rounded text-slate-700">G09</code>) &bull; Admin Pusat: <code
               class="bg-slate-100 px-1 rounded text-slate-700">pu2026</code></p>
         </div>
 
@@ -336,15 +338,15 @@
           <select id="filterGedung" onchange="applyFilters()"
             class="bg-transparent font-semibold text-slate-800 focus:outline-none cursor-pointer">
             <option value="SEMUA">Semua (9 Gedung)</option>
-            <option value="Pusat">1. Gedung Arsip Pusat</option>
-            <option value="Gedung 2">2. Gedung Arsip 2 (Barat)</option>
-            <option value="Gedung 3">3. Gedung Arsip 3 (Timur)</option>
-            <option value="Gedung 4">4. Gedung Arsip 4 (Selatan)</option>
-            <option value="Gedung 5">5. Gedung Arsip 5 (Utara)</option>
-            <option value="Gedung 6">6. Gedung Arsip 6 (Cirebon)</option>
-            <option value="Gedung 7">7. Gedung Arsip 7 (Indramayu)</option>
-            <option value="Gedung 8">8. Gedung Arsip 8 (Kuningan)</option>
-            <option value="Gedung 9">9. Gedung Arsip 9 (Majalengka)</option>
+            <option value="Gedung Utama">G01. Gedung Utama</option>
+            <option value="Gedung OP A Yani">G02. Gedung OP A Yani</option>
+            <option value="Gedung OP Evakuasi">G03. Gedung OP Evakuasi</option>
+            <option value="Gedung PJPA Evakuasi">G04. Gedung PJPA Evakuasi</option>
+            <option value="Gedung Cipanas">G05. Gedung Cipanas</option>
+            <option value="Gedung Jati Gede">G06. Gedung Jati Gede</option>
+            <option value="Gedung Rentang">G07. Gedung Rentang</option>
+            <option value="Gedung Ciledug (PJSA)">G08. Gedung Ciledug (PJSA)</option>
+            <option value="Gedung Satker Bendungan A Yani">G09. Gedung Satker Bendungan A Yani</option>
           </select>
         </div>
 
@@ -355,15 +357,15 @@
           <select id="roleSwitcher" onchange="switchAdminRole(this.value)"
             class="bg-transparent font-bold text-amber-900 focus:outline-none cursor-pointer">
             <option value="PUSAT">Admin Pusat (Kelola Semua)</option>
-            <option value="Pusat">Admin Gedung 1 (Pusat - Input Saja)</option>
-            <option value="Gedung 2">Admin Gedung 2 (Input Saja)</option>
-            <option value="Gedung 3">Admin Gedung 3 (Input Saja)</option>
-            <option value="Gedung 4">Admin Gedung 4 (Input Saja)</option>
-            <option value="Gedung 5">Admin Gedung 5 (Input Saja)</option>
-            <option value="Gedung 6">Admin Gedung 6 (Input Saja)</option>
-            <option value="Gedung 7">Admin Gedung 7 (Input Saja)</option>
-            <option value="Gedung 8">Admin Gedung 8 (Input Saja)</option>
-            <option value="Gedung 9">Admin Gedung 9 (Input Saja)</option>
+            <option value="Gedung Utama">G01 — Gedung Utama (Input)</option>
+            <option value="Gedung OP A Yani">G02 — Gedung OP A Yani (Input)</option>
+            <option value="Gedung OP Evakuasi">G03 — Gedung OP Evakuasi (Input)</option>
+            <option value="Gedung PJPA Evakuasi">G04 — Gedung PJPA Evakuasi (Input)</option>
+            <option value="Gedung Cipanas">G05 — Gedung Cipanas (Input)</option>
+            <option value="Gedung Jati Gede">G06 — Gedung Jati Gede (Input)</option>
+            <option value="Gedung Rentang">G07 — Gedung Rentang (Input)</option>
+            <option value="Gedung Ciledug (PJSA)">G08 — Gedung Ciledug (PJSA) (Input)</option>
+            <option value="Gedung Satker Bendungan A Yani">G09 — Gedung Satker Bendungan A Yani (Input)</option>
           </select>
         </div>
 
@@ -818,11 +820,15 @@
                   <tr>
                     <th class="py-3 px-3">Indikator Kearsipan</th>
                     <th class="py-3 px-3 text-center">Standar Target</th>
-                    <th class="py-3 px-3 text-center">Pusat</th>
-                    <th class="py-3 px-3 text-center">Barat</th>
-                    <th class="py-3 px-3 text-center">Timur</th>
-                    <th class="py-3 px-3 text-center">Selatan</th>
-                    <th class="py-3 px-3 text-center">Utara</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Utama">G01</th>
+                    <th class="py-3 px-2 text-center" title="Gedung OP A Yani">G02</th>
+                    <th class="py-3 px-2 text-center" title="Gedung OP Evakuasi">G03</th>
+                    <th class="py-3 px-2 text-center" title="Gedung PJPA Evakuasi">G04</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Cipanas">G05</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Jati Gede">G06</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Rentang">G07</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Ciledug (PJSA)">G08</th>
+                    <th class="py-3 px-2 text-center" title="Gedung Satker Bendungan A Yani">G09</th>
                     <th class="py-3 px-3 text-center">Rata-rata</th>
                     <th class="py-3 px-3 text-center">Status</th>
                   </tr>
@@ -959,15 +965,15 @@
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Gedung Arsip *</label>
                 <select id="inputGedungSelect" required
                   class="w-full text-xs p-2 rounded border border-slate-300 bg-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
-                  <option value="Pusat">1. Gedung Arsip Pusat</option>
-                  <option value="Gedung 2">2. Gedung Arsip 2 (Barat)</option>
-                  <option value="Gedung 3">3. Gedung Arsip 3 (Timur)</option>
-                  <option value="Gedung 4">4. Gedung Arsip 4 (Selatan)</option>
-                  <option value="Gedung 5">5. Gedung Arsip 5 (Utara)</option>
-                  <option value="Gedung 6">6. Gedung Arsip 6 (Cirebon)</option>
-                  <option value="Gedung 7">7. Gedung Arsip 7 (Indramayu)</option>
-                  <option value="Gedung 8">8. Gedung Arsip 8 (Kuningan)</option>
-                  <option value="Gedung 9">9. Gedung Arsip 9 (Majalengka)</option>
+                  <option value="Gedung Utama">G01. Gedung Utama</option>
+                  <option value="Gedung OP A Yani">G02. Gedung OP A Yani</option>
+                  <option value="Gedung OP Evakuasi">G03. Gedung OP Evakuasi</option>
+                  <option value="Gedung PJPA Evakuasi">G04. Gedung PJPA Evakuasi</option>
+                  <option value="Gedung Cipanas">G05. Gedung Cipanas</option>
+                  <option value="Gedung Jati Gede">G06. Gedung Jati Gede</option>
+                  <option value="Gedung Rentang">G07. Gedung Rentang</option>
+                  <option value="Gedung Ciledug (PJSA)">G08. Gedung Ciledug (PJSA)</option>
+                  <option value="Gedung Satker Bendungan A Yani">G09. Gedung Satker Bendungan A Yani</option>
                 </select>
               </div>
 
@@ -1067,73 +1073,127 @@
         </div>
       </section>
 
-      <!-- ================= TAB 6: LAPORAN & TINDAK LANJUT ================= -->
+      <!-- ================= TAB 6: LAPORAN & REKAP DATA TERPADU ================= -->
       <section id="tab-laporan" class="tab-content hidden space-y-6">
-        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm space-y-5">
           <div
             class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 pb-3 border-b border-slate-200">
             <div>
-              <h3 class="text-base font-bold text-slate-800">Laporan Eksekutif & Lembar Evaluasi Pimpinan</h3>
-              <p class="text-xs text-slate-500">Daftar gedung tepat waktu vs terlambat memperbarui data kearsipan</p>
+              <h3 class="text-base font-bold text-slate-800">Sistem Rekap Data &amp; Laporan Terpadu</h3>
+              <p class="text-xs text-slate-500">Konsolidasi otomatis seluruh laporan KPI, Stok Arsip, Pemusnahan, dan Log Input dari 9 Gedung</p>
             </div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="renderRekapLaporan()"
+                class="px-3 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-rotate"></i> Refresh Rekap
+              </button>
               <button onclick="window.print()"
                 class="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-900 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
                 <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
               </button>
               <button onclick="exportFullReportExcel()"
                 class="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-file-excel"></i> Unduh Format Excel
+                <i class="fa-solid fa-file-excel"></i> Unduh Rekap Lengkap (CSV)
               </button>
             </div>
           </div>
 
-          <!-- Status Kepatuhan Gedung -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
-              <div class="text-xs font-semibold text-emerald-800">Gedung Sudah Update (Bulan Ini)</div>
-              <div class="text-2xl font-bold text-emerald-900 mt-1">4 dari 5 Gedung</div>
-              <div class="text-[11px] text-emerald-700 mt-1">80% Kepatuhan pelaporan tepat waktu</div>
+          <!-- Filter Rekap Laporan -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3.5 bg-slate-50 border border-slate-200 rounded-xl text-xs">
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Filter Gedung</label>
+              <select id="rekapFilterGedung" onchange="renderRekapLaporan()"
+                class="w-full p-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="SEMUA">Semua Gedung (9 Gedung)</option>
+              </select>
             </div>
-            <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl">
-              <div class="text-xs font-semibold text-rose-800">Gedung Belum / Terlambat Update</div>
-              <div class="text-2xl font-bold text-rose-900 mt-1">1 Gedung (Gedung Selatan)</div>
-              <div class="text-[11px] text-rose-700 mt-1">Perlu pengingat tindak lanjut</div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Status Laporan Gedung</label>
+              <select id="rekapFilterStatus" onchange="renderRekapLaporan()"
+                class="w-full p-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                <option value="SEMUA">Semua Status</option>
+                <option value="SUDAH">Sudah Update KPI</option>
+                <option value="BELUM">Belum Input KPI</option>
+              </select>
             </div>
-            <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
-              <div class="text-xs font-semibold text-blue-800">Status Validasi Dokumen Pendukung</div>
-              <div class="text-2xl font-bold text-blue-900 mt-1">100% Terverifikasi</div>
-              <div class="text-[11px] text-blue-700 mt-1">Seluruh berkas bukti link Google Drive valid</div>
+            <div>
+              <label class="block font-semibold text-slate-600 mb-1">Cari Nama Gedung / Petugas</label>
+              <input id="rekapSearchInput" type="text" oninput="renderRekapLaporan()" placeholder="Ketik nama gedung atau petugas..."
+                class="w-full p-2 rounded-lg border border-slate-300 bg-white text-slate-800 focus:ring-2 focus:ring-blue-500 focus:outline-none">
             </div>
           </div>
 
-          <!-- Lembar Evaluasi -->
-          <div class="p-5 border border-slate-200 rounded-xl bg-slate-50/50 space-y-3">
-            <h4 class="text-xs font-bold text-slate-800 uppercase tracking-wider">Catatan Evaluasi Pimpinan &
-              Rekomendasi Kerja</h4>
-            <div class="space-y-2 text-xs text-slate-700">
-              <div class="p-3 bg-white rounded border border-slate-200 flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i>
-                <div>
-                  <strong class="text-slate-800">Capaian Layanan Peminjaman:</strong> Melampaui target standar nasional
-                  kearsipan (rata-rata 96% vs target &ge;95%). Pertahankan SOP pengembalian maksimal 3 hari kerja.
-                </div>
-              </div>
-              <div class="p-3 bg-white rounded border border-slate-200 flex items-start gap-2.5">
-                <i class="fa-solid fa-circle-exclamation text-amber-500 mt-0.5"></i>
-                <div>
-                  <strong class="text-slate-800">Percepatan Pemusnahan Arsip Retensi:</strong> Volume 2.350 box pada
-                  bulan Oktober telah siap berita acara. Dimohon panitia pemusnahan segera menjadwalkan saksi hukum dan
-                  inspektorat.
-                </div>
-              </div>
-              <div class="p-3 bg-white rounded border border-slate-200 flex items-start gap-2.5">
-                <i class="fa-solid fa-clock-rotate-left text-blue-600 mt-0.5"></i>
-                <div>
-                  <strong class="text-slate-800">Pengingat Gedung Arsip Selatan:</strong> Petugas gedung arsip selatan
-                  dihimbau menyelesaikan input realisasi fisik sebelum tanggal 20 setiap bulan.
-                </div>
-              </div>
+          <!-- Ringkasan Eksekutif Dinamis -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+              <div class="text-xs font-semibold text-emerald-800">Gedung Sudah Update KPI</div>
+              <div class="text-2xl font-bold text-emerald-900 mt-1" id="rekapCountSudah">0 dari 9</div>
+              <div class="text-[11px] text-emerald-700 mt-1" id="rekapPersenSudah">0% Kepatuhan pelaporan</div>
+            </div>
+            <div class="p-4 bg-rose-50 border border-rose-200 rounded-xl">
+              <div class="text-xs font-semibold text-rose-800">Gedung Belum Input KPI</div>
+              <div class="text-2xl font-bold text-rose-900 mt-1" id="rekapCountBelum">9 Gedung</div>
+              <div class="text-[11px] text-rose-700 mt-1" id="rekapListBelum">Menunggu input petugas</div>
+            </div>
+            <div class="p-4 bg-blue-50 border border-blue-200 rounded-xl">
+              <div class="text-xs font-semibold text-blue-800">Total Rekap Stok Arsip</div>
+              <div class="text-2xl font-bold text-blue-900 mt-1" id="rekapTotalStok">0 Box</div>
+              <div class="text-[11px] text-blue-700 mt-1" id="rekapTotalStokRow">0 baris data stok tercatat</div>
+            </div>
+            <div class="p-4 bg-amber-50 border border-amber-200 rounded-xl">
+              <div class="text-xs font-semibold text-amber-800">Total Rencana Pemusnahan</div>
+              <div class="text-2xl font-bold text-amber-900 mt-1" id="rekapTotalMusnah">0 Box</div>
+              <div class="text-[11px] text-amber-700 mt-1" id="rekapAvgKpi">Rata-rata KPI: 0%</div>
+            </div>
+          </div>
+
+          <!-- Tabel Rekap Konsolidasi Semua Laporan Per Gedung -->
+          <div>
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
+              1. Rekap Konsolidasi Semua Laporan Per Gedung (9 Gedung)
+            </h4>
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3">Kode</th>
+                    <th class="py-2.5 px-3">Nama Gedung</th>
+                    <th class="py-2.5 px-3">Penanggung Jawab</th>
+                    <th class="py-2.5 px-2 text-center">Aktif</th>
+                    <th class="py-2.5 px-2 text-center">Inaktif</th>
+                    <th class="py-2.5 px-2 text-center">Pinjam</th>
+                    <th class="py-2.5 px-2 text-center">Kelola</th>
+                    <th class="py-2.5 px-3 text-right">Total Stok</th>
+                    <th class="py-2.5 px-3 text-right">Usul Musnah</th>
+                    <th class="py-2.5 px-3 text-center">Status Laporan</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100" id="tableRekapKonsolidasiBody"></tbody>
+                <tfoot class="bg-slate-50 font-bold text-slate-800 border-t border-slate-200" id="tableRekapKonsolidasiFoot"></tfoot>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tabel Rekap Log Input Laporan Masuk -->
+          <div>
+            <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5">
+              2. Rekap Log Laporan Masuk (Input Petugas Gedung)
+            </h4>
+            <div class="overflow-x-auto rounded-lg border border-slate-200">
+              <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 uppercase font-semibold border-b border-slate-200">
+                  <tr>
+                    <th class="py-2.5 px-3">Tanggal</th>
+                    <th class="py-2.5 px-3">Nama Gedung</th>
+                    <th class="py-2.5 px-3">Petugas</th>
+                    <th class="py-2.5 px-3">Indikator</th>
+                    <th class="py-2.5 px-3 text-center">Realisasi</th>
+                    <th class="py-2.5 px-3 text-center">Target</th>
+                    <th class="py-2.5 px-3">Bukti Dukung</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100" id="tableRekapLogInputBody"></tbody>
+              </table>
             </div>
           </div>
         </div>

@@ -6,49 +6,107 @@
 // ==================== DEFAULT DATABASE INITIAL DATA ====================
 const defaultData = {
   MASTER_GEDUNG: [
-    { kode: "GD-PST", nama: "Gedung Arsip Pusat", petugas: "Ahmad Subagyo", email: "arsip.pusat@pu.go.id", kapasitas: 8000 },
-    { kode: "GD-BRT", nama: "Gedung Arsip Barat", petugas: "Budi Santoso", email: "arsip.barat@pu.go.id", kapasitas: 4000 },
-    { kode: "GD-TMR", nama: "Gedung Arsip Timur", petugas: "Citra Dewi", email: "arsip.timur@pu.go.id", kapasitas: 4500 },
-    { kode: "GD-SLT", nama: "Gedung Arsip Selatan", petugas: "Dedi Prasetyo", email: "arsip.selatan@pu.go.id", kapasitas: 3500 },
-    { kode: "GD-UTR", nama: "Gedung Arsip Utara", petugas: "Eka Wahyuni", email: "arsip.utara@pu.go.id", kapasitas: 4000 }
+    { kode: "G01", nama: "Gedung Utama", petugas: "Lamri Ramdani", email: "lamriramdani@gmail.com", status: "Aktif" },
+    { kode: "G02", nama: "Gedung OP A Yani", petugas: "Yulian Frasanti", email: "yulianfrasanti@gmail.com", status: "Aktif" },
+    { kode: "G03", nama: "Gedung OP Evakuasi", petugas: "Syaiful Hidayat", email: "ipung.doyox1987@gmail.com", status: "Aktif" },
+    { kode: "G04", nama: "Gedung PJPA Evakuasi", petugas: "Nita Handayani", email: "bidangpjpa2026@gmail.com", status: "Aktif" },
+    { kode: "G05", nama: "Gedung Cipanas", petugas: "Ali Idrus", email: "aidrus919@gmail.com", status: "Aktif" },
+    { kode: "G06", nama: "Gedung Jati Gede", petugas: "Anton Noor Rochman", email: "anton.nr07@gmail.om", status: "Aktif" },
+    { kode: "G07", nama: "Gedung Rentang", petugas: "Saheri", email: "heriakew456@gmail.com", status: "Aktif" },
+    { kode: "G08", nama: "Gedung Ciledug (PJSA)", petugas: "Dian Pratiwi", email: "dpherlina@gmail.com", status: "Aktif" },
+    { kode: "G09", nama: "Gedung Satker Bendungan A Yani", petugas: "Melinda Febriyanti", email: "melindafebriyanti67@gmail.com", status: "Aktif" }
   ],
   MASTER_KPI: [
-    { id: 1, indikator: "Arsip Aktif", target: 95, bobot: 15, deskripsi: "Pengelolaan dan kelengkapan arsip aktif" },
-    { id: 2, indikator: "Arsip Inaktif", target: 95, bobot: 15, deskripsi: "Penataan daftar dan boks arsip inaktif" },
-    { id: 3, indikator: "Layanan Peminjaman", target: 95, bobot: 10, deskripsi: "Ketepatan waktu dan kepuasan peminjaman arsip" },
-    { id: 4, indikator: "Pengembalian Arsip", target: 98, bobot: 10, deskripsi: "Kepatuhan pengembalian arsip sesuai batas waktu" },
-    { id: 5, indikator: "Pemindahan Arsip", target: 95, bobot: 10, deskripsi: "Pemindahan arsip inaktif dari unit pengolah" },
-    { id: 6, indikator: "Pemberkasan Arsip", target: 95, bobot: 10, deskripsi: "Pemberkasan sesuai klasifikasi pola kearsipan" },
-    { id: 7, indikator: "Usul Serah", target: 100, bobot: 10, deskripsi: "Ketepatan usul serah arsip statis ke ANRI / Pusat" },
-    { id: 8, indikator: "Usul Musnah", target: 100, bobot: 10, deskripsi: "Penyusunan daftar dan persetujuan pemusnahan" },
-    { id: 9, indikator: "Monitoring Pelaporan", target: 100, bobot: 5, deskripsi: "Kepatuhan pengiriman laporan bulanan tepat waktu" },
-    { id: 10, indikator: "Pemeliharaan Arsip", target: 95, bobot: 5, deskripsi: "Fumigasi, suhu, kelembaban dan kebersihan rak arsip" }
+    { id: 1, indikator: "Pengelolaan Arsip Aktif", target: 95, bobot: 15, deskripsi: "Persentase arsip aktif yang teridentifikasi, tertata, dan tersimpan sesuai klasifikasi" },
+    { id: 2, indikator: "Pengelolaan Arsip Inaktif", target: 95, bobot: 10, deskripsi: "Persentase arsip inaktif yang tertata dalam ruang penyimpanan sesuai ketentuan" },
+    { id: 3, indikator: "Layanan Peminjaman Arsip", target: 95, bobot: 10, deskripsi: "Persentase permintaan peminjaman arsip yang dilayani sesuai SOP dan batas waktu" },
+    { id: 4, indikator: "Pengembalian Arsip", target: 98, bobot: 5, deskripsi: "Persentase arsip yang dikembalikan dan ditempatkan kembali pada lokasi penyimpanan secara tepat" },
+    { id: 5, indikator: "Pemindahan Arsip", target: 95, bobot: 10, deskripsi: "Persentase arsip yang telah memenuhi kriteria pemindahan dan dipindahkan dari unit pengolah ke unit kearsipan" },
+    { id: 6, indikator: "Pemberkasan Arsip", target: 95, bobot: 15, deskripsi: "Persentase arsip yang telah diberkaskan berdasarkan klasifikasi dan sistem pemberkasan yang berlaku" },
+    { id: 7, indikator: "Penyusutan – Usul Serah", target: 100, bobot: 10, deskripsi: "Persentase arsip bernilai guna permanen yang telah diidentifikasi dan diusulkan untuk diserahkan sesuai JRA/prosedur" },
+    { id: 8, indikator: "Penyusutan – Usul Musnah", target: 100, bobot: 10, deskripsi: "Persentase arsip yang telah habis retensinya dan memenuhi kriteria musnah yang telah diidentifikasi serta diusulkan untuk dimusnahkan" },
+    { id: 9, indikator: "Pemeliharaan Arsip", target: 95, bobot: 5, deskripsi: "Persentase kegiatan pemeliharaan dan pemeriksaan kondisi arsip yang terlaksana sesuai jadwal" },
+    { id: 10, indikator: "Monitoring dan Pelaporan Kearsipan", target: 100, bobot: 10, deskripsi: "Persentase laporan dan monitoring kegiatan kearsipan yang diselesaikan tepat waktu" }
   ],
   REKAP_GEDUNG: [
-    { gedung: "Gedung Arsip Pusat", aktif: 95, inaktif: 92, pinjam: 97, kelola: 93, status: "Sangat Baik" },
-    { gedung: "Gedung Arsip Barat", aktif: 90, inaktif: 87, pinjam: 93, kelola: 88, status: "Baik" },
-    { gedung: "Gedung Arsip Timur", aktif: 93, inaktif: 90, pinjam: 95, kelola: 91, status: "Sangat Baik" },
-    { gedung: "Gedung Arsip Selatan", aktif: 88, inaktif: 84, pinjam: 90, kelola: 86, status: "Cukup" },
-    { gedung: "Gedung Arsip Utara", aktif: 92, inaktif: 89, pinjam: 94, kelola: 90, status: "Baik" }
+    { gedung: "Gedung Utama", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung OP A Yani", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung OP Evakuasi", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung PJPA Evakuasi", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung Cipanas", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung Jati Gede", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung Rentang", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung Ciledug (PJSA)", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" },
+    { gedung: "Gedung Satker Bendungan A Yani", aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" }
   ],
   STOK_ARSIP: [
-    { id: 1, gedung: "Gedung Arsip Pusat", bulan: "2026-10", kategori: "Arsip Aktif", jumlah: 2850, satuan: "Box", lokasi: "Ruang A - Rak 01 s/d 12", kondisi: "Baik" },
-    { id: 2, gedung: "Gedung Arsip Pusat", bulan: "2026-10", kategori: "Arsip Inaktif", jumlah: 2400, satuan: "Box", lokasi: "Ruang B - Rak Inaktif", kondisi: "Baik" },
-    { id: 3, gedung: "Gedung Arsip Pusat", bulan: "2026-10", kategori: "Arsip Vital", jumlah: 550, satuan: "Folder", lokasi: "Lemari Tahan Api Brankas 1", kondisi: "Baik" },
-    { id: 4, gedung: "Gedung Arsip Barat", bulan: "2026-10", kategori: "Arsip Aktif", jumlah: 1100, satuan: "Box", lokasi: "Lantai 1 - Rak 1 s/d 5", kondisi: "Baik" },
-    { id: 5, gedung: "Gedung Arsip Barat", bulan: "2026-10", kategori: "Arsip Inaktif", jumlah: 920, satuan: "Box", lokasi: "Lantai 1 - Rak 6 s/d 9", kondisi: "Perlu Pembersihan" },
-    { id: 6, gedung: "Gedung Arsip Timur", bulan: "2026-10", kategori: "Arsip Aktif", jumlah: 1200, satuan: "Box", lokasi: "Depo Timur - Zona 1", kondisi: "Baik" },
-    { id: 7, gedung: "Gedung Arsip Timur", bulan: "2026-10", kategori: "Arsip Inaktif", jumlah: 980, satuan: "Box", lokasi: "Depo Timur - Zona 2", kondisi: "Baik" },
-    { id: 8, gedung: "Gedung Arsip Selatan", bulan: "2026-10", kategori: "Arsip Aktif", jumlah: 980, satuan: "Box", lokasi: "Ruang Arsip Lt. 2", kondisi: "Baik" },
-    { id: 9, gedung: "Gedung Arsip Utara", bulan: "2026-10", kategori: "Arsip Aktif", jumlah: 1100, satuan: "Box", lokasi: "Gudang Arsip Utara", kondisi: "Baik" }
+    // G02 - Gedung OP A Yani (Gedung Ahmad Yani) - Update 2026-10-16
+    { id: 1, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2015)", kategori: "Arsip Tahun 2015", jumlah: 53, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 2, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2016)", kategori: "Arsip Tahun 2016", jumlah: 108, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 3, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2017)", kategori: "Arsip Tahun 2017", jumlah: 185, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 4, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2018)", kategori: "Arsip Tahun 2018", jumlah: 69, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 5, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2019)", kategori: "Arsip Tahun 2019", jumlah: 72, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 6, gedung: "Gedung OP A Yani", bulan: "2026-10 (Arsip 2020)", kategori: "Arsip Tahun 2020", jumlah: 13, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    // G05 - Gedung Cipanas (Gedung Arsip Bendungan Cipanas) - Update 2026-10-10
+    { id: 7, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2016)", kategori: "Arsip Tahun 2016", jumlah: 7, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 8, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2017)", kategori: "Arsip Tahun 2017", jumlah: 6, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 9, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2018)", kategori: "Arsip Tahun 2018", jumlah: 12, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 10, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2019)", kategori: "Arsip Tahun 2019", jumlah: 36, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 11, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2020)", kategori: "Arsip Tahun 2020", jumlah: 24, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 12, gedung: "Gedung Cipanas", bulan: "2026-10 (Arsip 2021)", kategori: "Arsip Tahun 2021", jumlah: 63, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    // G03 - Gedung OP Evakuasi - Update 2026-10-12
+    { id: 13, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2014)", kategori: "Arsip Tahun 2014", jumlah: 11, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 14, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2015)", kategori: "Arsip Tahun 2015", jumlah: 10, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 15, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2016)", kategori: "Arsip Tahun 2016", jumlah: 41, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 16, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2017)", kategori: "Arsip Tahun 2017", jumlah: 34, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 17, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2018)", kategori: "Arsip Tahun 2018", jumlah: 19, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 18, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2019)", kategori: "Arsip Tahun 2019", jumlah: 173, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 19, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2022)", kategori: "Arsip Tahun 2022", jumlah: 16, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 20, gedung: "Gedung OP Evakuasi", bulan: "2026-10 (Arsip 2023)", kategori: "Arsip Tahun 2023", jumlah: 2, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    // G01 - Gedung Utama - Update 2026-10-13
+    { id: 21, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2008)", kategori: "Arsip Tahun 2008", jumlah: 5, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 22, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2009)", kategori: "Arsip Tahun 2009", jumlah: 4, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 23, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2010)", kategori: "Arsip Tahun 2010", jumlah: 8, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 24, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2011)", kategori: "Arsip Tahun 2011", jumlah: 6, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 25, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2012)", kategori: "Arsip Tahun 2012", jumlah: 28, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 26, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2013)", kategori: "Arsip Tahun 2013", jumlah: 25, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 27, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2014)", kategori: "Arsip Tahun 2014", jumlah: 53, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 28, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2015)", kategori: "Arsip Tahun 2015", jumlah: 126, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 29, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2016)", kategori: "Arsip Tahun 2016", jumlah: 111, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 30, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2017)", kategori: "Arsip Tahun 2017", jumlah: 75, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 31, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2018)", kategori: "Arsip Tahun 2018", jumlah: 48, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 32, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2019)", kategori: "Arsip Tahun 2019", jumlah: 58, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 33, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2020)", kategori: "Arsip Tahun 2020", jumlah: 22, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 34, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2021)", kategori: "Arsip Tahun 2021", jumlah: 26, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 35, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2022)", kategori: "Arsip Tahun 2022", jumlah: 108, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 36, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2023)", kategori: "Arsip Tahun 2023", jumlah: 35, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 37, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2024)", kategori: "Arsip Tahun 2024", jumlah: 10, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 38, gedung: "Gedung Utama", bulan: "2026-10 (Arsip 2026)", kategori: "Arsip Tahun 2026", jumlah: 6, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    // G09 - Gedung Satker Bendungan A Yani (SNVT Pembangunan Bendungan) - Update 2026-10-20
+    { id: 39, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2014)", kategori: "Arsip Tahun 2014", jumlah: 30, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 40, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2015)", kategori: "Arsip Tahun 2015", jumlah: 35, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 41, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2016)", kategori: "Arsip Tahun 2016", jumlah: 38, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 42, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2017)", kategori: "Arsip Tahun 2017", jumlah: 34, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 43, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2018)", kategori: "Arsip Tahun 2018", jumlah: 27, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 44, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2019)", kategori: "Arsip Tahun 2019", jumlah: 35, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 45, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2020)", kategori: "Arsip Tahun 2020", jumlah: 3, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 46, gedung: "Gedung Satker Bendungan A Yani", bulan: "2026-10 (Arsip 2013/2016)", kategori: "Arsip Tahun 2013/2016", jumlah: 4, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    // G06 - Gedung Jati Gede (UPB Jatigede) - Update 2026-10-22
+    { id: 47, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1970)", kategori: "Arsip Tahun 1970", jumlah: 1, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 48, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1973)", kategori: "Arsip Tahun 1973", jumlah: 2, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 49, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1976)", kategori: "Arsip Tahun 1976", jumlah: 1, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 50, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1977)", kategori: "Arsip Tahun 1977", jumlah: 3, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 51, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1978)", kategori: "Arsip Tahun 1978", jumlah: 2, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 52, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1980)", kategori: "Arsip Tahun 1980", jumlah: 4, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 53, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1981)", kategori: "Arsip Tahun 1981", jumlah: 1, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 54, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1982)", kategori: "Arsip Tahun 1982", jumlah: 3, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 55, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1983)", kategori: "Arsip Tahun 1983", jumlah: 4, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 56, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1984)", kategori: "Arsip Tahun 1984", jumlah: 1, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 57, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1985)", kategori: "Arsip Tahun 1985", jumlah: 5, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 58, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 1986)", kategori: "Arsip Tahun 1986", jumlah: 2, satuan: "Box", lokasi: "-", kondisi: "Baik" },
+    { id: 59, gedung: "Gedung Jati Gede", bulan: "2026-10 (Arsip 2013)", kategori: "Arsip Tahun 2013", jumlah: 228, satuan: "Box", lokasi: "-", kondisi: "Baik" }
   ],
-  RENCANA_MUSNAH: [
-    { id: 1, gedung: "Gedung Arsip Pusat", jenis: "Arsip Dinamis Keuangan (SP2D Lama)", kurun: "2010 - 2015", jra: "JRA Keuangan > 10 Tahun", target: 1200, bulan: "Oktober", status: "Selesai", realisasi: 1200 },
-    { id: 2, gedung: "Gedung Arsip Pusat", jenis: "Arsip Kepegawaian (SK Pensiun Salinan)", kurun: "2008 - 2014", jra: "JRA Kepegawaian Non-Hakiki", target: 850, bulan: "Oktober", status: "Dalam Proses", realisasi: 650 },
-    { id: 3, gedung: "Gedung Arsip Barat", jenis: "Arsip Fasilitatif / Surat Tugas", kurun: "2018 - 2021", jra: "JRA Umum Retensi 3 Tahun", target: 300, bulan: "Oktober", status: "Selesai", realisasi: 300 },
-    { id: 4, gedung: "Gedung Arsip Timur", jenis: "Surat Masuk & Nota Dinas Rutin", kurun: "2019 - 2022", jra: "JRA Fasilitatif Retensi 2 Tahun", target: 500, bulan: "November", status: "Rencana", realisasi: 0 },
-    { id: 5, gedung: "Gedung Arsip Selatan", jenis: "Draft Dokumen Lelang Gugur", kurun: "2017 - 2020", jra: "JRA Pengadaan Habis Masa", target: 450, bulan: "Desember", status: "Rencana", realisasi: 0 }
-  ],
+  RENCANA_MUSNAH: [],
   TREND_MONTHLY: {
     labels: ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"],
     aktif: [88, 89, 90, 92, 93, 94, 95, 94, 96, 95, 96, 97],
@@ -67,7 +125,7 @@ const defaultData = {
 let appData = {};
 
 function initStorage() {
-  const saved = localStorage.getItem("pu_kearsipan_db");
+  const saved = localStorage.getItem("pu_kearsipan_db_v2");
   if (saved) {
     try {
       appData = JSON.parse(saved);
@@ -81,7 +139,7 @@ function initStorage() {
 }
 
 function saveStorage() {
-  localStorage.setItem("pu_kearsipan_db", JSON.stringify(appData));
+  localStorage.setItem("pu_kearsipan_db_v2", JSON.stringify(appData));
 }
 
 function resetDataDefault() {
@@ -105,6 +163,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderDbTable("MASTER_GEDUNG");
   renderSDMTargetTable();
   renderRencana5Tahun();
+  renderRekapLaporan();
   initCharts();
 });
 
@@ -204,7 +263,7 @@ function initCharts() {
   const totalDuration = 2200;
   const delayBetweenPoints = totalDuration / 12;
   const previousY = (ctx) => ctx.index === 0 ? ctx.chart.scales.y.getPixelForValue(70) : ctx.chart.getDatasetMeta(ctx.datasetIndex).data[ctx.index - 1].getProps(['y'], true).y;
-  
+
   const progressiveLineAnimation = {
     x: {
       type: 'number',
@@ -509,24 +568,17 @@ function render10KPICards() {
     `;
   }).join("");
 
-  // Sample static detail values for 10 KPI per gedung
-  const sampleValues = [
-    { p: 95, b: 90, t: 93, s: 88, u: 92 },
-    { p: 92, b: 87, t: 90, s: 84, u: 89 },
-    { p: 97, b: 93, t: 95, s: 90, u: 94 },
-    { p: 98, b: 97, t: 98, s: 95, u: 98 },
-    { p: 96, b: 94, t: 95, s: 92, u: 95 },
-    { p: 95, b: 92, t: 94, s: 91, u: 93 },
-    { p: 100, b: 100, t: 100, s: 100, u: 100 },
-    { p: 100, b: 100, t: 100, s: 100, u: 100 },
-    { p: 100, b: 100, t: 100, s: 80, u: 100 },
-    { p: 96, b: 95, t: 95, s: 94, u: 95 }
-  ];
-
-  detailTable.innerHTML = appData.MASTER_KPI.map((kpi, idx) => {
-    const val = sampleValues[idx] || { p: 95, b: 92, t: 94, s: 90, u: 93 };
-    const avg = ((val.p + val.b + val.t + val.s + val.u) / 5).toFixed(1);
-    const pass = avg >= kpi.target;
+  detailTable.innerHTML = appData.MASTER_KPI.map((kpi) => {
+    const nilaiGedung = appData.REKAP_GEDUNG.map((g) => {
+      if (kpi.id === 1) return g.aktif || 0;
+      if (kpi.id === 2) return g.inaktif || 0;
+      if (kpi.id === 3) return g.pinjam || 0;
+      return g.kelola || 0;
+    });
+    const avg = nilaiGedung.length
+      ? (nilaiGedung.reduce((a, b) => a + b, 0) / nilaiGedung.length).toFixed(1)
+      : "0.0";
+    const pass = parseFloat(avg) >= kpi.target;
 
     return `
       <tr class="hover:bg-slate-50">
@@ -534,11 +586,7 @@ function render10KPICards() {
           ${kpi.id}. ${kpi.indikator}
         </td>
         <td class="py-2.5 px-3 text-center font-bold text-slate-600">&ge; ${kpi.target}%</td>
-        <td class="py-2.5 px-3 text-center text-slate-700">${val.p}%</td>
-        <td class="py-2.5 px-3 text-center text-slate-700">${val.b}%</td>
-        <td class="py-2.5 px-3 text-center text-slate-700">${val.t}%</td>
-        <td class="py-2.5 px-3 text-center text-slate-700">${val.s}%</td>
-        <td class="py-2.5 px-3 text-center text-slate-700">${val.u}%</td>
+        ${nilaiGedung.map(v => `<td class="py-2.5 px-2 text-center text-slate-700">${v}%</td>`).join("")}
         <td class="py-2.5 px-3 text-center font-bold text-blue-700">${avg}%</td>
         <td class="py-2.5 px-3 text-center">
           <span class="px-2 py-0.5 rounded text-[10px] font-bold ${pass ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
@@ -583,6 +631,11 @@ function renderStokTable() {
 function renderMusnahTable() {
   const tbody = document.getElementById("tableRencanaMusnahBody");
   if (!tbody) return;
+
+  if (!appData.RENCANA_MUSNAH || appData.RENCANA_MUSNAH.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="9" class="py-6 text-center text-slate-400 text-xs">Belum ada data rencana pemusnahan arsip.</td></tr>`;
+    return;
+  }
 
   tbody.innerHTML = appData.RENCANA_MUSNAH.map(item => {
     let statusBadge = "bg-slate-100 text-slate-700";
@@ -641,7 +694,7 @@ function renderDbTable(tableName) {
   }
 
   const headers = Object.keys(data[0]);
-  
+
   let headerHtml = `<thead class="bg-slate-100 text-slate-700 uppercase font-semibold border-b border-slate-200"><tr>`;
   headers.forEach(h => {
     headerHtml += `<th class="py-2.5 px-3">${h}</th>`;
@@ -680,7 +733,7 @@ function handleFormInput(e) {
   appData.INPUT_KPI.unshift({
     id: Date.now(),
     tanggal: new Date().toISOString().split("T")[0],
-    gedung: `Gedung Arsip ${gedung}`,
+    gedung: gedung,
     indikator: "Lengkap (10 Indikator)",
     realisasi: `${kpiAktif}%`,
     target: "95%",
@@ -689,7 +742,7 @@ function handleFormInput(e) {
   });
 
   // Update rekap gedung terkait
-  const targetGedung = appData.REKAP_GEDUNG.find(g => g.gedung.includes(gedung));
+  const targetGedung = appData.REKAP_GEDUNG.find(g => g.gedung === gedung || g.gedung.includes(gedung));
   if (targetGedung) {
     targetGedung.aktif = kpiAktif;
     targetGedung.inaktif = kpiInaktif;
@@ -700,6 +753,7 @@ function handleFormInput(e) {
 
   saveStorage();
   renderRekapGedungTable();
+  renderRekapLaporan();
   alert(`Data berhasil disimpan ke Database Pusat!\n\nPetugas: ${petugas}\nGedung: ${gedung}\nBulan: ${bulan}\nBukti Dukung: ${linkBukti}\n\nDashboard otomatis diperbarui.`);
   switchTab("beranda");
 }
@@ -710,6 +764,7 @@ function deleteStokItem(id) {
     appData.STOK_ARSIP = appData.STOK_ARSIP.filter(item => item.id !== id);
     saveStorage();
     renderStokTable();
+    renderRekapLaporan();
   }
 }
 
@@ -718,11 +773,13 @@ function deleteMusnahItem(id) {
     appData.RENCANA_MUSNAH = appData.RENCANA_MUSNAH.filter(item => item.id !== id);
     saveStorage();
     renderMusnahTable();
+    renderRekapLaporan();
   }
 }
 
 function openModalTambahStok() {
-  const gedung = prompt("Pilih Gedung Arsip (Pusat / Barat / Timur / Selatan / Utara):", "Pusat");
+  const daftarGedung = (appData.MASTER_GEDUNG || []).map(g => g.nama).join(" / ");
+  const gedung = prompt(`Pilih Nama Gedung (${daftarGedung}):`, "Gedung Utama");
   if (!gedung) return;
   const kategori = prompt("Kategori Arsip (Arsip Aktif / Arsip Inaktif / Arsip Vital):", "Arsip Inaktif");
   const jumlah = parseInt(prompt("Jumlah Box / Folder:", "500")) || 500;
@@ -730,7 +787,7 @@ function openModalTambahStok() {
 
   appData.STOK_ARSIP.push({
     id: Date.now(),
-    gedung: `Gedung Arsip ${gedung}`,
+    gedung: gedung,
     bulan: "2026-11",
     kategori: kategori,
     jumlah: jumlah,
@@ -740,10 +797,11 @@ function openModalTambahStok() {
   });
   saveStorage();
   renderStokTable();
+  renderRekapLaporan();
 }
 
 function openModalTambahMusnah() {
-  const gedung = prompt("Gedung Arsip:", "Pusat");
+  const gedung = prompt("Nama Gedung:", "Gedung Utama");
   if (!gedung) return;
   const jenis = prompt("Jenis Arsip yang Direncanakan Musnah:", "Arsip Laporan Harian Proyek");
   const target = parseInt(prompt("Volume Target (Box):", "400")) || 400;
@@ -751,7 +809,7 @@ function openModalTambahMusnah() {
 
   appData.RENCANA_MUSNAH.push({
     id: Date.now(),
-    gedung: `Gedung Arsip ${gedung}`,
+    gedung: gedung,
     jenis: jenis,
     kurun: "2015 - 2018",
     jra: "JRA Teknis Pekerjaan Umum",
@@ -762,6 +820,7 @@ function openModalTambahMusnah() {
   });
   saveStorage();
   renderMusnahTable();
+  renderRekapLaporan();
 }
 
 // ==================== FILTERING & QUICK ACTIONS ====================
@@ -813,18 +872,223 @@ function exportKPIToCSV() {
   document.body.removeChild(link);
 }
 
-function exportFullReportExcel() {
-  let csvContent = "data:text/csv;charset=utf-8,Gedung Arsip,KPI Aktif (%),KPI Inaktif (%),KPI Peminjaman (%),KPI Pengelolaan (%),Status\n";
-  appData.REKAP_GEDUNG.forEach(row => {
-    csvContent += `"${row.gedung}",${row.aktif},${row.inaktif},${row.pinjam},${row.kelola},"${row.status}"\n`;
+function renderRekapLaporan() {
+  const filterGedungEl = document.getElementById("rekapFilterGedung");
+  const filterStatusEl = document.getElementById("rekapFilterStatus");
+  const searchEl = document.getElementById("rekapSearchInput");
+  const tbody = document.getElementById("tableRekapKonsolidasiBody");
+  const tfoot = document.getElementById("tableRekapKonsolidasiFoot");
+  const logBody = document.getElementById("tableRekapLogInputBody");
+  if (!tbody || !tfoot) return;
+
+  const masterGedung = appData.MASTER_GEDUNG || [];
+  const rekapKpi = appData.REKAP_GEDUNG || [];
+  const stokList = appData.STOK_ARSIP || [];
+  const musnahList = appData.RENCANA_MUSNAH || [];
+  const inputLogs = appData.INPUT_KPI || [];
+
+  // Populate dropdown filter gedung sekali saja jika baru berisi 1 opsi
+  if (filterGedungEl && filterGedungEl.options.length <= 1) {
+    masterGedung.forEach(g => {
+      const opt = document.createElement("option");
+      opt.value = g.nama;
+      opt.textContent = `${g.kode} — ${g.nama}`;
+      filterGedungEl.appendChild(opt);
+    });
+  }
+
+  const selectedGedung = filterGedungEl ? filterGedungEl.value : "SEMUA";
+  const selectedStatus = filterStatusEl ? filterStatusEl.value : "SEMUA";
+  const keyword = searchEl ? searchEl.value.trim().toLowerCase() : "";
+
+  // Gabungkan semua data per gedung
+  const consolidated = masterGedung.map(g => {
+    const kpi = rekapKpi.find(r => r.gedung === g.nama) || { aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" };
+    const totalStok = stokList
+      .filter(s => s.gedung === g.nama)
+      .reduce((sum, s) => sum + (Number(s.jumlah) || 0), 0);
+    const totalMusnah = musnahList
+      .filter(m => m.gedung === g.nama)
+      .reduce((sum, m) => sum + (Number(m.target) || 0), 0);
+    const sudahUpdate = kpi.status !== "Belum Input" && (kpi.aktif > 0 || kpi.inaktif > 0 || kpi.pinjam > 0 || kpi.kelola > 0);
+    return {
+      kode: g.kode,
+      nama: g.nama,
+      petugas: g.petugas,
+      aktif: kpi.aktif || 0,
+      inaktif: kpi.inaktif || 0,
+      pinjam: kpi.pinjam || 0,
+      kelola: kpi.kelola || 0,
+      statusKpi: kpi.status || "Belum Input",
+      totalStok,
+      totalMusnah,
+      sudahUpdate
+    };
   });
-  const encodedUri = encodeURI(csvContent);
+
+  // Hitung ringkasan global (9 gedung)
+  const jumlahSudah = consolidated.filter(c => c.sudahUpdate).length;
+  const jumlahBelum = consolidated.length - jumlahSudah;
+  const persenSudah = consolidated.length ? Math.round((jumlahSudah / consolidated.length) * 100) : 0;
+  const totalStokGlobal = stokList.reduce((s, x) => s + (Number(x.jumlah) || 0), 0);
+  const totalMusnahGlobal = musnahList.reduce((s, x) => s + (Number(x.target) || 0), 0);
+  const avgKpiGlobal = consolidated.length
+    ? (consolidated.reduce((s, c) => s + c.kelola, 0) / consolidated.length).toFixed(1)
+    : "0.0";
+
+  const elSudah = document.getElementById("rekapCountSudah");
+  const elPersenSudah = document.getElementById("rekapPersenSudah");
+  const elBelum = document.getElementById("rekapCountBelum");
+  const elListBelum = document.getElementById("rekapListBelum");
+  const elStok = document.getElementById("rekapTotalStok");
+  const elStokRow = document.getElementById("rekapTotalStokRow");
+  const elMusnah = document.getElementById("rekapTotalMusnah");
+  const elAvgKpi = document.getElementById("rekapAvgKpi");
+
+  if (elSudah) elSudah.textContent = `${jumlahSudah} dari ${consolidated.length}`;
+  if (elPersenSudah) elPersenSudah.textContent = `${persenSudah}% Kepatuhan pelaporan`;
+  if (elBelum) elBelum.textContent = `${jumlahBelum} Gedung`;
+  if (elListBelum) {
+    const belumNames = consolidated.filter(c => !c.sudahUpdate).map(c => c.kode).join(", ");
+    elListBelum.textContent = jumlahBelum > 0 ? `Kode: ${belumNames}` : "Semua gedung sudah update";
+  }
+  if (elStok) elStok.textContent = `${totalStokGlobal.toLocaleString("id-ID")} Box`;
+  if (elStokRow) elStokRow.textContent = `${stokList.length} baris data stok tercatat`;
+  if (elMusnah) elMusnah.textContent = `${totalMusnahGlobal.toLocaleString("id-ID")} Box`;
+  if (elAvgKpi) elAvgKpi.textContent = `Rata-rata KPI Pengelolaan: ${avgKpiGlobal}%`;
+
+  // Terapkan filter
+  const filtered = consolidated.filter(c => {
+    if (selectedGedung !== "SEMUA" && c.nama !== selectedGedung) return false;
+    if (selectedStatus === "SUDAH" && !c.sudahUpdate) return false;
+    if (selectedStatus === "BELUM" && c.sudahUpdate) return false;
+    if (keyword && !(`${c.kode} ${c.nama} ${c.petugas}`.toLowerCase().includes(keyword))) return false;
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400">Tidak ada data rekap yang sesuai filter.</td></tr>`;
+    tfoot.innerHTML = "";
+  } else {
+    tbody.innerHTML = filtered.map(row => {
+      const badge = row.sudahUpdate
+        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">${row.statusKpi}</span>`
+        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700">Belum Input</span>`;
+      return `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2.5 px-3 font-mono font-bold text-blue-700">${row.kode}</td>
+          <td class="py-2.5 px-3 font-semibold text-slate-800">${row.nama}</td>
+          <td class="py-2.5 px-3 text-slate-600">${row.petugas}</td>
+          <td class="py-2.5 px-2 text-center text-slate-700">${row.aktif}%</td>
+          <td class="py-2.5 px-2 text-center text-slate-700">${row.inaktif}%</td>
+          <td class="py-2.5 px-2 text-center text-slate-700">${row.pinjam}%</td>
+          <td class="py-2.5 px-2 text-center text-slate-700">${row.kelola}%</td>
+          <td class="py-2.5 px-3 text-right font-bold text-slate-800">${row.totalStok.toLocaleString("id-ID")} Box</td>
+          <td class="py-2.5 px-3 text-right font-semibold text-amber-700">${row.totalMusnah.toLocaleString("id-ID")} Box</td>
+          <td class="py-2.5 px-3 text-center">${badge}</td>
+        </tr>
+      `;
+    }).join("");
+
+    const sumStok = filtered.reduce((s, r) => s + r.totalStok, 0);
+    const sumMusnah = filtered.reduce((s, r) => s + r.totalMusnah, 0);
+    const avgA = (filtered.reduce((s, r) => s + r.aktif, 0) / filtered.length).toFixed(1);
+    const avgI = (filtered.reduce((s, r) => s + r.inaktif, 0) / filtered.length).toFixed(1);
+    const avgP = (filtered.reduce((s, r) => s + r.pinjam, 0) / filtered.length).toFixed(1);
+    const avgK = (filtered.reduce((s, r) => s + r.kelola, 0) / filtered.length).toFixed(1);
+
+    tfoot.innerHTML = `
+      <tr>
+        <td class="py-2.5 px-3" colspan="3">TOTAL / RATA-RATA (${filtered.length} Gedung)</td>
+        <td class="py-2.5 px-2 text-center">${avgA}%</td>
+        <td class="py-2.5 px-2 text-center">${avgI}%</td>
+        <td class="py-2.5 px-2 text-center">${avgP}%</td>
+        <td class="py-2.5 px-2 text-center">${avgK}%</td>
+        <td class="py-2.5 px-3 text-right text-blue-700">${sumStok.toLocaleString("id-ID")} Box</td>
+        <td class="py-2.5 px-3 text-right text-amber-800">${sumMusnah.toLocaleString("id-ID")} Box</td>
+        <td class="py-2.5 px-3 text-center text-slate-500">-</td>
+      </tr>
+    `;
+  }
+
+  // Render Log Input Laporan Masuk
+  if (logBody) {
+    const filteredLogs = inputLogs.filter(l => {
+      if (selectedGedung !== "SEMUA" && l.gedung !== selectedGedung) return false;
+      if (keyword && !(`${l.gedung} ${l.petugas}`.toLowerCase().includes(keyword))) return false;
+      return true;
+    });
+
+    if (filteredLogs.length === 0) {
+      logBody.innerHTML = `<tr><td colspan="7" class="py-5 text-center text-slate-400">Belum ada log input laporan dari petugas gedung.</td></tr>`;
+    } else {
+      logBody.innerHTML = filteredLogs.map(l => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-2 px-3 font-mono text-slate-600">${l.tanggal}</td>
+          <td class="py-2 px-3 font-semibold text-slate-800">${l.gedung}</td>
+          <td class="py-2 px-3 text-slate-700">${l.petugas}</td>
+          <td class="py-2 px-3 text-slate-600">${l.indikator}</td>
+          <td class="py-2 px-3 text-center font-bold text-blue-700">${l.realisasi}</td>
+          <td class="py-2 px-3 text-center text-slate-600">${l.target}</td>
+          <td class="py-2 px-3 text-blue-600 truncate max-w-[200px]">
+            ${l.bukti ? `<a href="${l.bukti}" target="_blank" class="underline hover:text-blue-800">${l.bukti}</a>` : "-"}
+          </td>
+        </tr>
+      `).join("");
+    }
+  }
+}
+
+function exportFullReportExcel() {
+  const masterGedung = appData.MASTER_GEDUNG || [];
+  const rekapKpi = appData.REKAP_GEDUNG || [];
+  const stokList = appData.STOK_ARSIP || [];
+  const musnahList = appData.RENCANA_MUSNAH || [];
+  const inputLogs = appData.INPUT_KPI || [];
+
+  let lines = [];
+  lines.push("REKAP KONSOLIDASI KEARSIPAN - BBWS CIMANUK CISANGGARUNG (2026)");
+  lines.push("");
+  lines.push("1. REKAP KONSOLIDASI PER GEDUNG");
+  lines.push("Kode,Nama Gedung,Penanggung Jawab,Email,KPI Aktif (%),KPI Inaktif (%),Layanan Pinjam (%),Pengelolaan (%),Total Stok (Box),Usul Musnah (Box),Status");
+
+  masterGedung.forEach(g => {
+    const kpi = rekapKpi.find(r => r.gedung === g.nama) || { aktif: 0, inaktif: 0, pinjam: 0, kelola: 0, status: "Belum Input" };
+    const totalStok = stokList.filter(s => s.gedung === g.nama).reduce((sum, s) => sum + (Number(s.jumlah) || 0), 0);
+    const totalMusnah = musnahList.filter(m => m.gedung === g.nama).reduce((sum, m) => sum + (Number(m.target) || 0), 0);
+    lines.push(`"${g.kode}","${g.nama}","${g.petugas}","${g.email}",${kpi.aktif},${kpi.inaktif},${kpi.pinjam},${kpi.kelola},${totalStok},${totalMusnah},"${kpi.status}"`);
+  });
+
+  lines.push("");
+  lines.push("2. REKAP STOK PENGELOLAAN ARSIP");
+  lines.push("Nama Gedung,Periode/Arsip,Kategori,Jumlah,Satuan,Lokasi,Kondisi");
+  stokList.forEach(s => {
+    lines.push(`"${s.gedung}","${s.bulan}","${s.kategori}",${s.jumlah},"${s.satuan}","${s.lokasi}","${s.kondisi}"`);
+  });
+
+  lines.push("");
+  lines.push("3. REKAP RENCANA PEMUSNAHAN ARSIP");
+  lines.push("Nama Gedung,Jenis Arsip,Kurun Waktu,Dasar JRA,Target (Box),Bulan,Status,Realisasi (Box)");
+  musnahList.forEach(m => {
+    lines.push(`"${m.gedung}","${m.jenis}","${m.kurun}","${m.jra}",${m.target},"${m.bulan}","${m.status}",${m.realisasi}`);
+  });
+
+  lines.push("");
+  lines.push("4. LOG INPUT LAPORAN PETUGAS");
+  lines.push("Tanggal,Nama Gedung,Petugas,Indikator,Realisasi,Target,Bukti Dukung");
+  inputLogs.forEach(l => {
+    lines.push(`"${l.tanggal}","${l.gedung}","${l.petugas}","${l.indikator}","${l.realisasi}","${l.target}","${l.bukti || ""}"`);
+  });
+
+  const csvBlob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(csvBlob);
   const link = document.createElement("a");
-  link.setAttribute("href", encodedUri);
-  link.setAttribute("download", "rekap_kpi_kearsipan_2026.csv");
+  link.setAttribute("href", url);
+  link.setAttribute("download", "rekap_lengkap_kearsipan_2026.csv");
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
+  URL.revokeObjectURL(url);
 }
 
 
@@ -966,15 +1230,15 @@ function switchAdminRole(role) {
 if (typeof sdmGedungData !== "undefined") {
   sdmGedungData.length = 0;
   sdmGedungData.push(
-    { kode: "GD-01", gedung: "Gedung Arsip Pusat", wilayah: "Pusat", sdm: 6, targetPerOrang: 20 },
-    { kode: "GD-02", gedung: "Gedung Arsip 2 (Barat)", wilayah: "Wilayah A", sdm: 4, targetPerOrang: 25 },
-    { kode: "GD-03", gedung: "Gedung Arsip 3 (Timur)", wilayah: "Wilayah B", sdm: 2, targetPerOrang: 25 },
-    { kode: "GD-04", gedung: "Gedung Arsip 4 (Selatan)", wilayah: "Wilayah C", sdm: 4, targetPerOrang: 50 },
-    { kode: "GD-05", gedung: "Gedung Arsip 5 (Utara)", wilayah: "Wilayah Utara", sdm: 2, targetPerOrang: 20 },
-    { kode: "GD-06", gedung: "Gedung Arsip 6 (Cirebon)", wilayah: "Wilayah Cirebon", sdm: 3, targetPerOrang: 25 },
-    { kode: "GD-07", gedung: "Gedung Arsip 7 (Indramayu)", wilayah: "Wilayah Indramayu", sdm: 3, targetPerOrang: 25 },
-    { kode: "GD-08", gedung: "Gedung Arsip 8 (Kuningan)", wilayah: "Wilayah Kuningan", sdm: 2, targetPerOrang: 20 },
-    { kode: "GD-09", gedung: "Gedung Arsip 9 (Majalengka)", wilayah: "Wilayah Majalengka", sdm: 2, targetPerOrang: 20 }
+    { kode: "G01", gedung: "Gedung Utama", wilayah: "Pusat", sdm: 6, targetPerOrang: 20 },
+    { kode: "G02", gedung: "Gedung OP A Yani", wilayah: "A Yani", sdm: 4, targetPerOrang: 25 },
+    { kode: "G03", gedung: "Gedung OP Evakuasi", wilayah: "Evakuasi", sdm: 2, targetPerOrang: 25 },
+    { kode: "G04", gedung: "Gedung PJPA Evakuasi", wilayah: "Evakuasi", sdm: 4, targetPerOrang: 50 },
+    { kode: "G05", gedung: "Gedung Cipanas", wilayah: "Cipanas", sdm: 2, targetPerOrang: 20 },
+    { kode: "G06", gedung: "Gedung Jati Gede", wilayah: "Jatigede", sdm: 3, targetPerOrang: 25 },
+    { kode: "G07", gedung: "Gedung Rentang", wilayah: "Rentang", sdm: 3, targetPerOrang: 25 },
+    { kode: "G08", gedung: "Gedung Ciledug (PJSA)", wilayah: "Ciledug", sdm: 2, targetPerOrang: 20 },
+    { kode: "G09", gedung: "Gedung Satker Bendungan A Yani", wilayah: "A Yani", sdm: 2, targetPerOrang: 20 }
   );
   if (typeof renderSDMTargetTable === "function") {
     renderSDMTargetTable();
@@ -986,11 +1250,24 @@ if (typeof sdmGedungData !== "undefined") {
 function handleLogin(e) {
   e.preventDefault();
   const role = document.getElementById("loginRoleSelect").value;
-  const pass = document.getElementById("loginPassword").value;
+  const pass = document.getElementById("loginPassword").value.trim();
 
-  if (pass !== "pu2026") {
-    alert("Password salah! Gunakan password default: pu2026");
-    return;
+  if (role === "PUSAT") {
+    if (pass !== "pu2026") {
+      alert("Password salah! Untuk Admin Pusat, gunakan password: pu2026");
+      return;
+    }
+  } else {
+    const gedungList = (appData && appData.MASTER_GEDUNG) ? appData.MASTER_GEDUNG : defaultData.MASTER_GEDUNG;
+    const gedungObj = gedungList.find(g => g.nama === role);
+    if (!gedungObj) {
+      alert("Akun gedung tidak ditemukan!");
+      return;
+    }
+    if (pass.toUpperCase() !== gedungObj.kode.toUpperCase()) {
+      alert(`Password salah! Untuk ${gedungObj.nama}, masukkan Kode Gedung: ${gedungObj.kode}`);
+      return;
+    }
   }
 
   const overlay = document.getElementById("loginOverlay");
